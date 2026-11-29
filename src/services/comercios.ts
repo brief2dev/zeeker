@@ -44,6 +44,10 @@ export function getOfertas(): Oferta[] {
   return ofertas;
 }
 
+export function getOfertaBySlug(slug: string): Oferta | undefined {
+  return ofertas.find((oferta) => oferta.slug === slug);
+}
+
 export function getOfertasPorComercio(comercioSlug: string): Oferta[] {
   return ofertas.filter((oferta) => oferta.comercioSlug === comercioSlug);
 }
