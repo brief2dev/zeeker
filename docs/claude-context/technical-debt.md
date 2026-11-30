@@ -15,7 +15,7 @@ Auditoría del 2026-11-29 con `npx tsc --noEmit` y `npx eslint src`. Tras correg
 |---|---|---|---|
 | 5 | `images.domains` deprecado en Next 16; además no aplica porque se usa `<img>`. | VERIFICADO | `next.config.ts`; `node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md` |
 | 6 | ~~Fechas en UTC mostraban el día anterior~~ — **RESUELTO 2026-11-29**: `src/lib/fecha.ts` (`formatearFecha`); verificado en navegador. | VERIFICADO | `lib/fecha.ts` |
-| 7 | Ofertas vencidas siguen mostrándose (todas las del mock vencieron en jun–jul 2026). | VERIFICADO | `mock-data.ts` |
+| 7 | Ofertas vencidas siguen mostrándose en listados (todas las del mock vencieron en jun–jul 2026). **PARCIAL**: la página de producto ya avisa "Esta oferta terminó…" (`EstadoVigencia`); falta la regla de negocio para ocultarlas. | VERIFICADO | `mock-data.ts` |
 | 8 | Fecha en Footer (`new Date().getFullYear()`) en Server Component estático queda congelada al año del build. | HIPÓTESIS | `Footer.tsx:43` |
 | 9 | ~~Lógica de precio duplicada~~ — **RESUELTO 2026-11-29**: `OfertaCard` usa `src/lib/precio.ts`. | VERIFICADO | `components/home/OfertaCard.tsx` |
 | 10 | ~~Clases Tailwind sin efecto~~ — **RESUELTO 2026-11-29**: eliminadas en el rediseño. | VERIFICADO | búsqueda sin coincidencias |
@@ -41,6 +41,4 @@ Auditoría del 2026-11-29 con `npx tsc --noEmit` y `npx eslint src`. Tras correg
 ## Pendientes de verificar
 - Relación con iGrip y con la infraestructura `infra_net` / multi-municipio.
 - Origen de datos real (API, CMS, BD) y su contrato.
-- Si `/producto/[slug]` debe sustituir el enlace de ofertas a `/comercio/[slug]`.
 - Regla de negocio para ofertas vencidas y para "Comercio Premium".
-- Render real en navegador (no se levantó el servidor durante la auditoría).

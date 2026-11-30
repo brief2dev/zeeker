@@ -55,3 +55,14 @@ export function getOfertasPorComercio(comercioSlug: string): Oferta[] {
 export function getBanners(): Banner[] {
   return banners;
 }
+
+export function getCategoriaBySlug(slug: string): Categoria | undefined {
+  return categorias.find((categoria) => categoria.slug === slug);
+}
+
+/** Primero otras ofertas del mismo comercio; si no alcanzan, de otros comercios. */
+export function getOfertasRelacionadas(oferta: Oferta, limite = 4): Oferta[] {
+  const delComercio = ofertas.filter((o) => o.comercioSlug === oferta.comercioSlug && o.slug !== oferta.slug);
+  const deOtros = ofertas.filter((o) => o.comercioSlug !== oferta.comercioSlug);
+  return [...delComercio, ...deOtros].slice(0, limite);
+}

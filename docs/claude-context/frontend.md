@@ -31,6 +31,7 @@ Inspirada en las fachadas pintadas de Ticul: añil como color de marca, rojo ach
 | `layout/Footer` | server | fondo `text`, wordmark grande |
 | `home/PromoBanner` | client | portada: titular "Lo de aquí, en Ticul." + tarjeta con fundido entre banners cada 6 s; pausa con hover/foco y con `prefers-reduced-motion` |
 | `home/Categorias` | server | chips (emoji + nombre + conteo), scroll horizontal en móvil; `id="categorias"` |
+| `producto/EstadoVigencia` | client | estado de vigencia ("Quedan N días" / "Esta oferta terminó…") calculado en el navegador con `useSyncExternalStore`, para que no quede congelado en la fecha del build |
 | `home/OfertaCard` | server | tarjeta de oferta reutilizable; enlaza a `/producto/[slug]`; usa `lib/precio` y `lib/fecha` |
 | `home/OfertasTrending` | client | carrusel de `OfertaCard` + `CarouselArrows` |
 | `home/BannerPublicidad` | server | anuncios premium; en móvil imagen arriba, en ≥ sm texto + imagen |
@@ -53,3 +54,11 @@ Orden del home: portada → categorías → ofertas → publicidad → destacado
 4. Foco visible: lo da la regla global `:focus-visible` (anillo `accent`); no quitar `outline`.
 5. Botones de icono con `aria-label`; imágenes decorativas con `alt=""`.
 6. Fechas con `formatearFecha` de `src/lib/fecha.ts`; precios con `src/lib/precio.ts`.
+
+## Plantilla de detalle de producto (`/producto/[slug]`)
+- Ruta de navegación (Ofertas / comercio / oferta) con `aria-current`.
+- Imagen 4:3 con calcomanía redonda `bg-danger` girada (-N% o "Gratis").
+- Columna fija en escritorio (`md:sticky`): comercio, título `.titular`, **etiqueta de precio** añil con orificio y perforación punteada (elemento protagonista), "Antes" tachado y "Ahorras $X" solo si no es gratis, cuotas y `EstadoVigencia`.
+- `dl` de detalles (Entrega, Dónde, Categoría) y botón maíz "Ver el comercio".
+- Bloque "Lo ofrece" con datos del comercio y sección de relacionadas (`getOfertasRelacionadas`: primero del mismo comercio, luego de otros).
+- `generateMetadata` por oferta. **VERIFICADO** (navegador 1280 y 375 px, build).
