@@ -31,6 +31,7 @@ Inspirada en las fachadas pintadas de Ticul: añil como color de marca, rojo ach
 | `layout/Footer` | server | fondo `text`, wordmark grande |
 | `home/PromoBanner` | client | portada: titular "Lo de aquí, en Ticul." + tarjeta con fundido entre banners cada 6 s; pausa con hover/foco y con `prefers-reduced-motion` |
 | `home/Categorias` | server | chips (emoji + nombre + conteo), scroll horizontal en móvil; `id="categorias"` |
+| `comercio/Estrellas` | server | cinco estrellas con relleno proporcional al rating (`role=img` + `aria-label`) |
 | `producto/EstadoVigencia` | client | estado de vigencia ("Quedan N días" / "Esta oferta terminó…") calculado en el navegador con `useSyncExternalStore`, para que no quede congelado en la fecha del build |
 | `home/OfertaCard` | server | tarjeta de oferta reutilizable; enlaza a `/producto/[slug]`; usa `lib/precio` y `lib/fecha` |
 | `home/OfertasTrending` | client | carrusel de `OfertaCard` + `CarouselArrows` |
@@ -62,3 +63,12 @@ Orden del home: portada → categorías → ofertas → publicidad → destacado
 - `dl` de detalles (Entrega, Dónde, Categoría) y botón maíz "Ver el comercio".
 - Bloque "Lo ofrece" con datos del comercio y sección de relacionadas (`getOfertasRelacionadas`: primero del mismo comercio, luego de otros).
 - `generateMetadata` por oferta. **VERIFICADO** (navegador 1280 y 375 px, build).
+
+## Plantilla de comercio (`/comercio/[slug]`)
+- Ruta de navegación (Comercios / nombre).
+- **Portada con letrero** (elemento protagonista): imagen 16:7 (4:3 en móvil) y el nombre en un rótulo añil superpuesto, con categoría y pastilla maíz "Recomendado en Ticul" si `destacado`.
+- Descripción grande y, si existe, el anuncio del comercio (`getPublicidadPorComercio`) como recuadro sobrio.
+- `dl` lateral: calificación con `Estrellas`, ubicación, número de ofertas y botón "Ver sus ofertas" (ancla `#ofertas`).
+- Ofertas con `OfertaCard`; estado vacío con enlace a las ofertas de la semana.
+- Relacionados con `ComercioCard` (`getComerciosRelacionados`: misma categoría, luego destacados).
+- `generateMetadata` por comercio. **VERIFICADO** (navegador 800 y 375 px, build).

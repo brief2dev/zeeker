@@ -66,3 +66,15 @@ export function getOfertasRelacionadas(oferta: Oferta, limite = 4): Oferta[] {
   const deOtros = ofertas.filter((o) => o.comercioSlug !== oferta.comercioSlug);
   return [...delComercio, ...deOtros].slice(0, limite);
 }
+
+export function getPublicidadPorComercio(comercioSlug: string): BannerPublicidadComercio | undefined {
+  return publicidad.find((anuncio) => anuncio.comercioSlug === comercioSlug);
+}
+
+/** Primero comercios de la misma categoría; si no alcanzan, destacados. */
+export function getComerciosRelacionados(comercio: Comercio, limite = 3): Comercio[] {
+  const otros = comercios.filter((c) => c.slug !== comercio.slug);
+  const mismaCategoria = otros.filter((c) => c.categoriaSlug === comercio.categoriaSlug);
+  const destacados = otros.filter((c) => c.destacado && c.categoriaSlug !== comercio.categoriaSlug);
+  return [...mismaCategoria, ...destacados].slice(0, limite);
+}

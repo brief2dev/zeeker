@@ -30,7 +30,7 @@ src/styles/         Tokens de diseño (Tailwind @theme)
 | Ruta | Archivo | Render | Estado |
 |---|---|---|---|
 | `/` | `src/app/page.tsx` | Server Component estático; secciones: PromoBanner, Categorias, BannerPublicidad, OfertasTrending, ComerciosDestacados | VERIFICADO |
-| `/comercio/[slug]` | `src/app/comercio/[slug]/page.tsx` | SSG vía `generateStaticParams`, `notFound()` si no existe | VERIFICADO |
+| `/comercio/[slug]` | `src/app/comercio/[slug]/page.tsx` | SSG vía `generateStaticParams` + `generateMetadata`, `notFound()` si no existe; plantilla descrita en `frontend.md` | VERIFICADO |
 | `/producto/[slug]` | `src/app/producto/[slug]/page.tsx` | SSG vía `generateStaticParams` + `generateMetadata`; enlazada desde `OfertaCard`; plantilla descrita en `frontend.md` | VERIFICADO |
 
 Navegación interna adicional por anclas `#destacados`, `#ofertas` (ids en `SectionHeader`). Enlaces `href="#"` = funcionalidades no implementadas (publicar comercio, planes, ayuda, contacto). **VERIFICADO**.
