@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 type SectionHeaderProps = {
-  eyebrow?: string;
   title: string;
   description?: string;
   href?: string;
@@ -11,7 +10,6 @@ type SectionHeaderProps = {
 };
 
 export default function SectionHeader({
-  eyebrow,
   title,
   description,
   href,
@@ -20,31 +18,21 @@ export default function SectionHeader({
   rightSlot,
 }: SectionHeaderProps) {
   return (
-    <div id={id} className="flex items-end justify-between gap-4 mb-5">
+    <div id={id} className="mb-6 flex scroll-mt-24 items-end justify-between gap-4">
       <div>
-        {eyebrow && (
-          <span className="text-xs font-semibold uppercase tracking-wide text-secondary">
-            {eyebrow}
-          </span>
-        )}
-        <h2 className="text-xl sm:text-2xl font-bold text-text mt-0.5">{title}</h2>
-        {description && (
-          <p className="text-sm text-text-muted mt-1">{description}</p>
-        )}
+        <h2 className="titular text-4xl text-text sm:text-5xl">{title}</h2>
+        {description && <p className="mt-2 max-w-prose text-text-muted">{description}</p>}
       </div>
 
-      {rightSlot ? (
-        rightSlot
-      ) : (
-        href && (
+      {rightSlot ??
+        (href && (
           <Link
             href={href}
-            className="hidden sm:inline-block text-sm font-semibold text-secondary hover:text-secondary-dark whitespace-nowrap"
+            className="hidden whitespace-nowrap text-sm font-semibold text-primary hover:text-primary-dark sm:inline-block"
           >
-            {hrefLabel} →
+            {hrefLabel}
           </Link>
-        )
-      )}
+        ))}
     </div>
   );
 }

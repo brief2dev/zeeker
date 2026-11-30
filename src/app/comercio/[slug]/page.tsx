@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getComercioBySlug, getComercios, getOfertasPorComercio } from "../../../services/comercios";
+import OfertaCard from "@/components/home/OfertaCard";
+import { getCategorias, getComercioBySlug, getComercios, getOfertasPorComercio } from "@/services/comercios";
 
 type ComercioPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,58 +20,59 @@ export default async function ComercioPage({ params }: ComercioPageProps) {
   }
 
   const ofertas = getOfertasPorComercio(comercio.slug);
+  const categoria = getCategorias().find((c) => c.slug === comercio.categoriaSlug);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
-      <Link href="/" className="text-sm text-secondary font-semibold hover:text-secondary-dark">
-        ← Volver al inicio
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <Link href="/" className="text-sm font-semibold text-primary hover:text-primary-dark">
+        Volver al inicio
       </Link>
 
-      <div className="mt-4 rounded-2xl overflow-hidden border border-border">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={comercio.imagen}
-          alt={comercio.nombre}
-          className="w-full aspect-[16/7] object-cover"
-        />
-      </div>
+      <div className="mt-5 grid items-end gap-8 md:grid-cols-[1fr_1.2fr]">
+        <div className="order-2 md:order-1">
+          {categoria && (
+            <p className="font-semibold text-secondary">
+              <span aria-hidden="true">{categoria.icono}</span> {categoria.nombre}
+            </p>
+          )}
+          <h1 className="titular mt-2 text-6xl text-text sm:text-7xl">{comercio.nombre}</h1>
+          <p className="mt-5 max-w-prose text-lg leading-relaxed text-text">{comercio.descripcion}</p>
 
-      <div className="mt-6 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-text">{comercio.nombre}</h1>
-          <p className="text-text-muted mt-1">{comercio.ubicacion}</p>
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            <div>
+              <dt className="text-sm text-text-muted">Calificación</dt>
+              <dd className="cifra text-3xl font-bold text-text">{comercio.rating.toFixed(1)}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-text-muted">Dónde está</dt>
+              <dd className="mt-1.5 font-semibold text-text">{comercio.ubicacion}</dd>
+            </div>
+          </dl>
         </div>
-        <span className="flex items-center gap-1 bg-primary-light/40 text-primary-dark font-semibold px-3 py-1.5 rounded-lg text-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-          </svg>
-          {comercio.rating.toFixed(1)}
-        </span>
+
+        <div className="order-1 aspect-[4/3] overflow-hidden rounded-[2rem] bg-border md:order-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={comercio.imagen} alt={comercio.nombre} className="h-full w-full object-cover" />
+        </div>
       </div>
 
-      <p className="text-text mt-4 leading-relaxed">{comercio.descripcion}</p>
-
-      {ofertas.length > 0 && (
-        <div className="mt-10">
-          <h2 className="text-lg font-bold text-text mb-3">Ofertas de este comercio</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
+      <section className="mt-16">
+        <h2 className="titular text-4xl text-text">Ofertas de este comercio</h2>
+        {ofertas.length > 0 ? (
+          <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {ofertas.map((oferta) => (
-              <div key={oferta.id} className="border border-border rounded-xl p-4 bg-surface">
-                <span className="inline-block bg-danger text-white text-xs font-bold px-2 py-1 rounded-md">
-                  -{oferta.descuento}%
-                </span>
-                <p className="font-semibold text-text mt-2">{oferta.titulo}</p>
-                <p className="text-xs text-text-muted mt-1">
-                  Vigente hasta {new Date(oferta.vigenciaHasta).toLocaleDateString("es-MX", {
-                    day: "numeric",
-                    month: "short",
-                  })}
-                </p>
-              </div>
+              <OfertaCard key={oferta.id} oferta={oferta} />
             ))}
           </div>
-        </div>
-      )}
+        ) : (
+          <p className="mt-3 text-text-muted">
+            Este comercio no tiene ofertas publicadas por ahora.{" "}
+            <Link href="/#ofertas" className="font-semibold text-primary hover:text-primary-dark">
+              Ver ofertas de otros comercios
+            </Link>
+          </p>
+        )}
+      </section>
     </div>
   );
 }

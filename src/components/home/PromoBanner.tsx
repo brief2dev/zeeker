@@ -7,111 +7,103 @@ type PromoBannerProps = {
   banners: Banner[];
 };
 
+const INTERVALO_MS = 6000;
+
 export default function PromoBanner({ banners }: PromoBannerProps) {
   const [activo, setActivo] = useState(0);
+  const [pausado, setPausado] = useState(false);
 
   useEffect(() => {
-    if (banners.length <= 1) return;
+    if (banners.length <= 1 || pausado) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const intervalo = setInterval(() => {
       setActivo((actual) => (actual + 1) % banners.length);
-    }, 5000);
+    }, INTERVALO_MS);
     return () => clearInterval(intervalo);
-  }, [banners.length]);
+  }, [banners.length, pausado]);
 
-  if (banners.length === 0) return null;
-
-  function anterior() {
-    setActivo((actual) => (actual - 1 + banners.length) % banners.length);
-  }
-
-  function siguiente() {
-    setActivo((actual) => (actual + 1) % banners.length);
-  }
+  const banner = banners[activo];
 
   return (
-    <section className="relative w-full overflow-hidden bg-background">
-      <div
-        className="flex transition-transform duration-500 ease-out"
-        style={{ transform: `translateX(-${activo * 100}%)` }}
-      >
-        {banners.map((banner) => (
-          <Link
-            key={banner.id}
-            href={banner.href}
-            className="relative w-full shrink-0 h-[460px] sm:h-[500px]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={banner.imagen}
-              alt={banner.titulo}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            {/* Difuminado lateral para legibilidad del texto */}
-            <div className="absolute inset-0 bg-gradient-to-r from-text/85 via-text/35 to-transparent" />
-            {/* Difuminado inferior: la imagen se desvanece hacia el fondo de la página */}
-            <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-background" />
-
-            <div className="absolute inset-0 flex items-center">
-              <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
-                <div className="flex flex-col items-start gap-2 max-w-md">
-                  <h2 className="text-white text-2xl sm:text-4xl font-extrabold leading-tight">
-                    {banner.titulo}
-                  </h2>
-                  <p className="text-white/85 text-sm sm:text-lg">
-                    {banner.subtitulo}
-                  </p>
-                  <span className="mt-2 inline-block bg-accent text-text text-sm sm:text-base font-semibold px-4 py-2 rounded-lg">
-                    {banner.cta}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {/* Flechas de navegación */}
-      {/* {banners.length > 1 && (
-        <>
-          <button
-            type="button"
-            aria-label="Banner anterior"
-            onClick={anterior}
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 h-14 w-14 sm:h-14 sm:w-14 flex items-center justify-center rounded-full bg-white/80 hover:bg-white text-text shadow-md transition-colors"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            aria-label="Siguiente banner"
-            onClick={siguiente}
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 h-14 w-14 sm:h-14 sm:w-14 flex items-center justify-center rounded-full bg-white/80 hover:bg-white text-text shadow-md transition-colors"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
-          </button>
-        </>
-      )} */}
-
-      {/* Indicadores */}
-      {banners.length > 1 && (
-        <div className="absolute top-4 left-0 right-0 flex justify-center gap-2.5">
-          {banners.map((banner, indice) => (
-            <button
-              key={banner.id}
-              type="button"
-              aria-label={`Ir al banner ${indice + 1}`}
-              onClick={() => setActivo(indice)}
-              className={`h-2.5 rounded-full transition-all ${
-                indice === activo ? "w-6 bg-surface" : "w-3 bg-white/60"
-              }`}
-            />
-          ))}
+    <section className="bg-primary text-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.1fr_1fr] md:py-20">
+        <div>
+          <h1 className="titular text-[clamp(3.5rem,11vw,7.5rem)]">
+            Lo de aquí,
+            <br />
+            en Ticul.
+          </h1>
+          <p className="mt-6 max-w-md text-lg text-white/85">
+            Comercios del pueblo y sus ofertas de la semana, en un solo lugar.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="#ofertas"
+              className="rounded-full bg-accent px-6 py-3 font-semibold text-text-dark hover:bg-accent-dark"
+            >
+              Ver ofertas
+            </Link>
+            <Link
+              href="#destacados"
+              className="rounded-full px-6 py-3 font-semibold text-white ring-1 ring-white/50 hover:bg-white/10"
+            >
+              Conocer comercios
+            </Link>
+          </div>
         </div>
-      )}
+
+        {banner && (
+          <div
+            className="relative"
+            onMouseEnter={() => setPausado(true)}
+            onMouseLeave={() => setPausado(false)}
+            onFocus={() => setPausado(true)}
+            onBlur={() => setPausado(false)}
+          >
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-primary-dark">
+              {banners.map((b, indice) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={b.id}
+                  src={b.imagen}
+                  alt=""
+                  aria-hidden={indice !== activo}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                    indice === activo ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <Link
+              href={banner.href}
+              aria-live="polite"
+              className="relative -mt-14 ml-4 mr-10 block rounded-2xl bg-surface p-5 text-text shadow-xl shadow-text-dark/25 sm:ml-8"
+            >
+              <p className="titular text-2xl">{banner.titulo}</p>
+              <p className="mt-1 text-sm text-text-muted">{banner.subtitulo}</p>
+              <p className="mt-3 text-sm font-semibold text-primary">{banner.cta}</p>
+            </Link>
+
+            {banners.length > 1 && (
+              <div className="mt-5 flex justify-end gap-2 pr-10">
+                {banners.map((b, indice) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    aria-label={`Mostrar promoción ${indice + 1} de ${banners.length}`}
+                    aria-current={indice === activo}
+                    onClick={() => setActivo(indice)}
+                    className={`h-2 rounded-full transition-all ${
+                      indice === activo ? "w-8 bg-accent" : "w-2 bg-white/40 hover:bg-white/70"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

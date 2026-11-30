@@ -5,7 +5,7 @@ Clasificación: **VERIFICADO** (código/config), **PARCIAL**, **PENDIENTE**, **H
 ## Identificación
 | Aspecto | Valor | Estado | Evidencia |
 |---|---|---|---|
-| Nombre | `zeekeers` (paquete); marca visible "Zeekers"; metadata "ComerciosYuc" | VERIFICADO | `package.json`, `src/components/layout/Navbar.tsx:15`, `src/app/layout.tsx:18` |
+| Nombre | `zeekeers` (paquete); marca y metadata "Zeekers" (antes la metadata decía "ComerciosYuc") | VERIFICADO | `package.json`, `src/components/layout/Navbar.tsx:15`, `src/app/layout.tsx:18` |
 | Propósito | Directorio/marketplace de comercios locales y sus ofertas en Ticul, Yucatán | VERIFICADO | `src/app/layout.tsx:19`, `Footer.tsx:12` |
 | Tipo | Frontend web, sin backend propio | VERIFICADO | no existen `route.ts`, `api/`, ORM ni drivers de BD |
 | Framework | Next.js 16.2.9 App Router, React 19.2.4 | VERIFICADO | `package.json`, `node_modules/next/package.json` |
@@ -31,7 +31,7 @@ src/styles/         Tokens de diseño (Tailwind @theme)
 |---|---|---|---|
 | `/` | `src/app/page.tsx` | Server Component estático; secciones: PromoBanner, Categorias, BannerPublicidad, OfertasTrending, ComerciosDestacados | VERIFICADO |
 | `/comercio/[slug]` | `src/app/comercio/[slug]/page.tsx` | SSG vía `generateStaticParams`, `notFound()` si no existe | VERIFICADO |
-| `/producto/[slug]` | `src/app/producto/[slug]/page.tsx` | SSG vía `generateStaticParams`; sin enlaces entrantes | VERIFICADO |
+| `/producto/[slug]` | `src/app/producto/[slug]/page.tsx` | SSG vía `generateStaticParams`; enlazada desde `OfertaCard` | VERIFICADO |
 
 Navegación interna adicional por anclas `#destacados`, `#ofertas` (ids en `SectionHeader`). Enlaces `href="#"` = funcionalidades no implementadas (publicar comercio, planes, ayuda, contacto). **VERIFICADO**.
 

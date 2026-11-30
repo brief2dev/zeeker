@@ -24,8 +24,8 @@ export default function Home() {
     <>
       <PromoBanner banners={banners} />
       <Categorias categorias={categorias} comercios={comercios} />
-      <BannerPublicidad publicidad={publicidad} />
       <OfertasTrending ofertas={ofertas} comercios={comercios} />
+      <BannerPublicidad publicidad={publicidad} />
       <ComerciosDestacados comercios={comerciosDestacados} />
     </>
   );

@@ -1,46 +1,46 @@
 /**
- * 🎨 PALETA DE COLORES DEL PROYECTO
+ * PALETA Y TIPOGRAFÍA DEL PROYECTO
  * ---------------------------------------------------------------
- * Este es el ÚNICO archivo que debes tocar para cambiar el tema
- * de colores de toda la app. Gracias a Tailwind v4, cada variable
- * "--color-*" genera automáticamente sus clases de utilidad:
+ * Único archivo que define el tema. Con Tailwind v4 cada variable
+ * "--color-*" genera sus utilidades (bg-primary, text-primary…) y
+ * cada "--font-*" genera font-sans / font-display.
  *
- *   --color-primary   ->  bg-primary, text-primary, border-primary...
- *   --color-accent    ->  bg-accent, text-accent, ring-accent...
- *
- * No necesitas editar ningún componente ni clase: cambia el hex
- * aquí y se actualiza en todo el sitio.
+ * Inspiración: las fachadas pintadas de Ticul y el sur de Yucatán.
  * ---------------------------------------------------------------
  */
 
 @theme {
-  /* Marca / acciones principales — inspirado en el achiote yucateco */
-  --color-primary: #0066FF;
-  --color-primary-dark: #0053CC;
-  --color-primary-light: #e8c7b8;
+  /* Añil — marca, portada, enlaces y acciones principales */
+  --color-primary: #2443d6;
+  --color-primary-dark: #1a31a8;
+  --color-primary-light: #e4e8fb;
 
-  /* Acciones secundarias / enlaces — inspirado en los cenotes */
-  --color-secondary: #0f7173;
-  --color-secondary-dark: #0b5456;
-  --color-secondary-light: #bfe3e2;
+  /* Verde monte — acciones secundarias, ubicación, información positiva */
+  --color-secondary: #0e6b4f;
+  --color-secondary-dark: #0a5039;
+  --color-secondary-light: #d6efe5;
 
-  /* Ofertas, descuentos, badges — inspirado en el maíz */
-  --color-accent: #3483fa;
-  --color-accent-dark: #4f90f7;
+  /* Maíz — resaltes puntuales (destacado, CTA "Publica tu comercio") */
+  --color-accent: #f2b630;
+  --color-accent-dark: #d99a0f;
 
-  /* Fondos y superficies */
-  --color-background: #ebebeb;
+  /* Fondos y superficies (cal fría) */
+  --color-background: #f3f4f7;
   --color-surface: #ffffff;
-  --color-border: #e7e0d4;
+  --color-border: #e1e4ec;
 
-  /* Texto */
-  --color-text: #2b2521;
-  --color-text-dark: #000;
-  --color-text-muted: #6b6358;
+  /* Texto (tinta añil) */
+  --color-text: #151b2e;
+  --color-text-dark: #070b18;
+  --color-text-muted: #5b6378;
 
-  /* Estados */
-  --color-success: #00a650;
+  /* Estados — danger es el rojo achiote de los descuentos */
+  --color-success: #138a52;
   --color-warning: #e8a33d;
-  --color-danger: #d64545;
+  --color-danger: #d7263d;
   --color-info: #2d7dd2;
+
+  /* Tipografía (variables definidas por next/font en layout.tsx) */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 }

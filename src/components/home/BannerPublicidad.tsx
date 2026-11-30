@@ -2,67 +2,43 @@ import Link from "next/link";
 import type { BannerPublicidadComercio } from "../../data/mock-data";
 
 type BannerPublicidadProps = {
-    publicidad: BannerPublicidadComercio[];
+  publicidad: BannerPublicidadComercio[];
 };
 
 const ESTILOS = {
-    primary: { fondo: "bg-primary", overlay: "from-primary" },
-    secondary: { fondo: "bg-secondary", overlay: "from-secondary" },
+  primary: "bg-primary text-white",
+  secondary: "bg-secondary text-white",
 } as const;
 
 export default function BannerPublicidad({ publicidad }: BannerPublicidadProps) {
-    if (publicidad.length === 0) return null;
+  if (publicidad.length === 0) return null;
 
-    return (
-        <section className="mx-auto max-w-7.5xl px-12 py-6">
-            <div className="grid sm:grid-cols-2 gap-4">
-                {publicidad.map((anuncio) => {
-                    const estilo = ESTILOS[anuncio.variante];
-
-                    return (
-                        <Link
-                            key={anuncio.id}
-                            href={`/comercio/${anuncio.comercioSlug}`}
-                            className={`group relative flex h-40 sm:h-44 overflow-hidden rounded-xl ${estilo.fondo} hover:opacity-95 transition-opacity`}
-                        >
-                            {/* Contenido (etiqueta, logo, título, CTA) */}
-                            <div className="relative z-10 flex w-[58%] sm:w-1/2 flex-col gap-2 px-5 py-4">
-                                <div className="h-9 w-9 rounded-md overflow-hidden bg-white shrink-0">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                        src={anuncio.banerComercio}
-                                        alt=""
-                                        className="h-full w-full object-cover"
-                                    />
-                                </div>
-                                <span className="text-white/80 text-[10px] font-bold uppercase tracking-wider">
-                                    {anuncio.etiqueta}
-                                </span>
-                                <h3 className="text-white font-extrabold text-base sm:text-lg leading-snug">
-                                    {anuncio.titulo}
-                                </h3>
-                                <p className="text-white/80 text-xs sm:text-sm leading-snug line-clamp-2">
-                                    {anuncio.subtitulo}
-                                </p>
-                                <span className="mt-auto text-white text-xs font-semibold group-hover:underline">
-                                    {anuncio.cta} →
-                                </span>
-                            </div>
-
-                            {/* Imagen de fondo a la derecha, difuminada hacia el color del card */}
-                            <div className="relative flex-1">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={anuncio.imagen}
-                                    alt={anuncio.titulo}
-                                    className="absolute inset-0 h-full w-full object-cover"
-                                />
-                                <div className={`absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r ${estilo.overlay} to-transparent`} />
-                            </div>
-                        </Link>
-                    );
-                })}
+  return (
+    <section aria-label="Comercios premium" className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+      <div className="grid gap-5 md:grid-cols-2">
+        {publicidad.map((anuncio) => (
+          <Link
+            key={anuncio.id}
+            href={`/comercio/${anuncio.comercioSlug}`}
+            className={`group grid overflow-hidden sm:grid-cols-[1fr_40%] rounded-3xl ${ESTILOS[anuncio.variante]}`}
+          >
+            <div className="flex flex-col gap-3 p-6">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={anuncio.banerComercio} alt="" className="h-10 w-10 rounded-full object-cover ring-2 ring-white/70" />
+                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">{anuncio.etiqueta}</span>
+              </div>
+              <h3 className="titular text-3xl">{anuncio.titulo}</h3>
+              <p className="line-clamp-2 text-sm text-white/80">{anuncio.subtitulo}</p>
+              <span className="mt-auto text-sm font-semibold underline-offset-4 group-hover:underline">
+                {anuncio.cta}
+              </span>
             </div>
-        </section>
-    );
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={anuncio.imagen} alt="" className="order-first h-40 w-full object-cover sm:order-none sm:h-full sm:min-h-48" />
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }

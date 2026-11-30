@@ -21,8 +21,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `src/app/` rutas: `/` (home), `/comercio/[slug]`, `/producto/[slug]`. `layout.tsx` monta `Navbar` + `Footer`.
 - `src/components/{home,layout,ui}/` componentes (un componente por archivo, `export default`).
 - `src/services/comercios.ts` única capa de acceso a datos — los componentes y páginas NO deben importar `mock-data` salvo para `type`.
-- `src/lib/precio.ts` cálculo y formato de precios.
-- `src/styles/colors.css` paleta (fuente única de colores).
+- `src/lib/precio.ts` cálculo y formato de precios; `src/lib/fecha.ts` fechas `YYYY-MM-DD` en hora local.
+- `src/styles/colors.css` paleta y fuentes (fuente única del tema); `globals.css` define `.titular` y `.cifra`.
 
 ## Reglas clave
 - Colores: solo tokens de `src/styles/colors.css` (`bg-primary`, `text-text-muted`…). Nada de hex sueltos en componentes.
@@ -33,8 +33,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Idioma de commits: mensajes cortos en minúsculas, en español, sin convención formal.
 
 ## Estado conocido (nov 2026)
-- `npx tsc --noEmit` y `npm run build` pasan; `npm run lint` da 3 warnings de variables sin uso.
-- `/producto/[slug]` existe pero nada enlaza a ella (las ofertas enlazan a `/comercio/[slug]`).
+- `npx tsc --noEmit`, `npm run lint` y `npm run build` pasan (el build avisa que no hay métricas de respaldo para Atkinson Hyperlegible Next; es inofensivo).
+- UI rediseñada con identidad propia (añil/achiote/maíz, Bricolage Grotesque + Atkinson Hyperlegible Next); ver `docs/claude-context/frontend.md`.
 - `AGENTS.md` y el `CLAUDE.md` original (`@AGENTS.md`) están borrados en el working tree sin commit; su contenido se conserva arriba.
 
 ## Contexto ampliado

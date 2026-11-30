@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Bricolage_Grotesque({
+  variable: "--font-display-face",
   subsets: ["latin"],
+  axes: ["wdth", "opsz"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Atkinson_Hyperlegible_Next({
+  variable: "--font-body",
   subsets: ["latin"],
+  // next/font no tiene métricas de respaldo para esta familia
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
-  title: "ComerciosYuc — Comercio local de Ticul",
-  description: "Descubre, apoya y descubre ofertas de comercios locales en Ticul, Yucatán.",
+  title: "Zeekers — Comercio local de Ticul",
+  description: "Descubre comercios locales y sus ofertas en Ticul, Yucatán.",
 };
 
 export default function RootLayout({
@@ -25,8 +28,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex min-h-screen flex-col`}>
+    // Las variables de fuente van en <html> para que los tokens de @theme (en :root) las resuelvan
+    <html lang="es" className={`${display.variable} ${body.variable}`}>
+      <body className="antialiased flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

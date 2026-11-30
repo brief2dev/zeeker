@@ -7,6 +7,9 @@ type CarouselArrowsProps = {
   step?: number;
 };
 
+const CLASE_BOTON =
+  "hidden sm:flex absolute top-[38%] -translate-y-1/2 z-10 h-12 w-12 items-center justify-center rounded-full bg-surface text-text shadow-lg shadow-text-dark/15 ring-1 ring-border hover:text-primary";
+
 export default function CarouselArrows({ scrollRef, step = 320 }: CarouselArrowsProps) {
   const [puedeIzquierda, setPuedeIzquierda] = useState(false);
   const [puedeDerecha, setPuedeDerecha] = useState(false);
@@ -38,25 +41,15 @@ export default function CarouselArrows({ scrollRef, step = 320 }: CarouselArrows
   return (
     <>
       {puedeIzquierda && (
-        <button
-          type="button"
-          aria-label="Anterior"
-          onClick={() => mover(-1)}
-          className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 h-22 w-22 items-center justify-center rounded-full bg-surface border border-border shadow-md text-accent hover:bg-background transition-colors"
-        >
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <button type="button" aria-label="Anteriores" onClick={() => mover(-1)} className={`${CLASE_BOTON} -left-6`}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
       )}
       {puedeDerecha && (
-        <button
-          type="button"
-          aria-label="Siguiente"
-          onClick={() => mover(1)}
-          className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 h-22 w-22 items-center justify-center rounded-full bg-surface border border-border shadow-md text-accent hover:bg-background transition-colors"
-        >
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <button type="button" aria-label="Siguientes" onClick={() => mover(1)} className={`${CLASE_BOTON} -right-6`}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <path d="M9 6l6 6-6 6" />
           </svg>
         </button>

@@ -1,60 +1,55 @@
 # Frontend y lineamientos visuales
 
-## Sistema de diseño — VERIFICADO
-- Tailwind CSS v4 vía `@tailwindcss/postcss`; sin `tailwind.config`. Tokens en `src/styles/colors.css` (`@theme`), importado desde `src/app/globals.css`.
-- Estética tipo marketplace (commits "estilo ML", "tarjetas disenadas ml"): header azul, fondo gris `#ebebeb`, tarjetas blancas, badges verdes de descuento.
-- Tema solo claro (`color-scheme: light` en `globals.css`). No hay modo oscuro.
+Rediseño "identidad propia" del 2026-11-29 (reemplaza el estilo tipo Mercado Libre). **VERIFICADO** en navegador a 1366 px y 375 px.
 
-### Paleta (`src/styles/colors.css`)
-| Token | Valor | Uso observado |
+## Dirección
+Inspirada en las fachadas pintadas de Ticul: añil como color de marca, rojo achiote para descuentos, amarillo maíz para resaltes, sobre un fondo cal frío. Lo único llamativo es la portada (bloque añil con titular tipográfico grande); el resto es sobrio: secciones sin cajas, tarjetas sin borde ni sombra, jerarquía por tipografía.
+
+## Tokens (`src/styles/colors.css`)
+| Token | Valor | Uso |
 |---|---|---|
-| `primary` / `-dark` / `-light` | `#0066FF` / `#0053CC` / `#e8c7b8` | Navbar, badge "Destacado", publicidad primary |
-| `secondary` / `-dark` / `-light` | `#0f7173` / `#0b5456` / `#bfe3e2` | eyebrows, enlaces, publicidad secondary |
-| `accent` / `-dark` | `#3483fa` / `#4f90f7` | CTA "Publica tu comercio", flechas, estrellas |
-| `background` / `surface` / `border` | `#ebebeb` / `#ffffff` / `#e7e0d4` | fondo, tarjetas, bordes |
-| `text` / `-dark` / `-muted` | `#2b2521` / `#000` / `#6b6358` | texto |
-| `success` / `warning` / `danger` / `info` | `#00a650` / `#e8a33d` / `#d64545` / `#2d7dd2` | OFF, entrega, descuento en ficha comercio |
+| `primary` / `-dark` / `-light` | `#2443d6` / `#1a31a8` / `#e4e8fb` | portada, logo, enlaces, fondo de iconos de categoría |
+| `secondary` / `-dark` / `-light` | `#0e6b4f` / `#0a5039` / `#d6efe5` | nombre de comercio, ubicación, publicidad `secondary` |
+| `accent` / `-dark` | `#f2b630` / `#d99a0f` | CTA principal, foco de teclado, indicador activo, estrellas |
+| `background` / `surface` / `border` | `#f3f4f7` / `#ffffff` / `#e1e4ec` | fondo, tarjetas, anillos |
+| `text` / `-dark` / `-muted` | `#151b2e` / `#070b18` / `#5b6378` | texto; `text` también es el fondo del footer |
+| `danger` | `#d7263d` | badge de descuento (`-30%`, `Gratis`) |
+| `success` / `warning` / `info` | `#138a52` / `#e8a33d` / `#2d7dd2` | MSI, envío destacado |
 
-Los comentarios del archivo (achiote, cenotes, maíz) no corresponden a los valores actuales (azules). **VERIFICADO**. `primary-light` (#e8c7b8, salmón) no armoniza con `primary` azul — posible resto de la paleta anterior. **HIPÓTESIS**.
+## Tipografía
+- **Bricolage Grotesque** (variable, ejes `wdth` y `opsz`) → `--font-display`. Clases utilitarias en `globals.css`:
+  - `.titular`: peso 750, ancho 78 %, `opsz` 96, interlineado 0.95. Logo, h1, h2, nombres de comercio.
+  - `.cifra`: ancho 85 %, números tabulares. Precios, badges de descuento, calificación.
+- **Atkinson Hyperlegible Next** → `--font-sans` (texto general; elegida por legibilidad para público amplio).
+- Las variables de next/font se aplican en `<html>` (no en `<body>`) para que los tokens de `@theme` en `:root` las resuelvan.
+- Build muestra el aviso "Failed to find font override values for Atkinson Hyperlegible Next": inofensivo, solo omite la fuente de respaldo con métricas.
 
-### Tipografía — VERIFICADO
-Geist y Geist Mono vía `next/font/google`, expuestas como `--font-geist-sans`/`--font-geist-mono` en `<body>` (`layout.tsx:7-15`). No se mapean a `--font-sans` en `@theme`, así que el texto usa la fuente sans por defecto de Tailwind. **PARCIAL** (no verificado en navegador).
-
-## Componentes reutilizables — VERIFICADO
-| Componente | Tipo | Propósito |
+## Componentes
+| Componente | Tipo | Notas |
 |---|---|---|
-| `ui/SectionHeader` | server | eyebrow + título + descripción + enlace "Ver todo" o `rightSlot`; su `id` sirve de ancla |
-| `ui/CarouselArrows` | client | flechas que aparecen según scroll del contenedor (`scrollRef`, `step`) |
-| `home/ComercioCard` | server | tarjeta de comercio con imagen 4:3, badge destacado, rating, ubicación |
-| `home/PromoBanner` | client | hero de 460/500 px con autoplay e indicadores |
-| `home/Categorias` | client | carrusel de categorías superpuesto al hero (`-mt-42`, `z-20`) |
-| `home/BannerPublicidad` | server | grid 2 col de anuncios premium |
-| `home/OfertasTrending` | client | carrusel de ofertas con 3 puntos de paginación |
-| `layout/Navbar` | client | header sticky, buscador (desktop), menú hamburguesa (móvil) |
-| `layout/Footer` | server | 4 columnas de enlaces |
+| `layout/Navbar` | client | blanco translúcido sticky, logo `.titular`, buscador en píldora (sin lógica), menú móvil |
+| `layout/Footer` | server | fondo `text`, wordmark grande |
+| `home/PromoBanner` | client | portada: titular "Lo de aquí, en Ticul." + tarjeta con fundido entre banners cada 6 s; pausa con hover/foco y con `prefers-reduced-motion` |
+| `home/Categorias` | server | chips (emoji + nombre + conteo), scroll horizontal en móvil; `id="categorias"` |
+| `home/OfertaCard` | server | tarjeta de oferta reutilizable; enlaza a `/producto/[slug]`; usa `lib/precio` y `lib/fecha` |
+| `home/OfertasTrending` | client | carrusel de `OfertaCard` + `CarouselArrows` |
+| `home/BannerPublicidad` | server | anuncios premium; en móvil imagen arriba, en ≥ sm texto + imagen |
+| `home/ComercioCard` / `ComerciosDestacados` | server | grid 1/2/3 columnas |
+| `ui/SectionHeader` | server | título `.titular` + descripción + `href` o `rightSlot`; ya no tiene `eyebrow` |
+| `ui/CarouselArrows` | client | botones circulares que aparecen según scroll |
 
-## Patrones de layout
-- Secciones home: `mx-auto max-w-7.5xl px-12` — `max-w-7.5xl` **no genera CSS** (no aparece en la salida compilada de `.next/dev`; no hay `--container-7.5xl`), por lo que esas secciones ocupan todo el ancho menos el padding. **PARCIAL** (verificado en caché compilada, no en navegador).
-- Navbar/Footer usan `max-w-6xl px-4`; páginas de detalle `max-w-4xl`/`max-w-3xl px-4`. Anchos inconsistentes entre secciones. **VERIFICADO**.
-- Responsive: breakpoints `sm`/`md`/`lg`; grid de destacados 2→3→4 columnas; buscador oculto en móvil (dentro del menú). `px-12` fijo en home reduce mucho el ancho en móvil. **VERIFICADO**.
+Orden del home: portada → categorías → ofertas → publicidad → destacados.
 
-## Convenciones de código UI — VERIFICADO
-- Un componente por archivo, `export default function`, props tipadas con `type XxxProps`.
-- Nombres de funciones/estado en español (`anterior`, `siguiente`, `puntoActivo`, `menuAbierto`).
-- `<img>` en lugar de `next/image` con `eslint-disable-next-line`.
-- Iconos SVG inline; emojis para categorías y logo (🌿).
-- Imports relativos (`../../data/mock-data`), algunos con rutas redundantes (`../../components/ui/...` desde `components/home`).
-- Código comentado conservado (flechas de PromoBanner, SectionHeader en Categorias).
-
-## Clases que no producen estilo — PARCIAL
-`text-muted` y `text-md` en `Categorias.tsx:47` (no hay token `muted` ni tamaño `md`); `max-w-7.5xl` (arriba).
-
-## Formularios y tablas
-No hay formularios funcionales (solo el buscador sin acción) ni tablas. **VERIFICADO**.
+## Layout
+- Contenedor único: `mx-auto max-w-6xl px-4 sm:px-6` en todas las secciones y páginas.
+- Separación vertical entre secciones: `pt-16`. Footer con `mt-20`.
+- Radios: `rounded-2xl` imágenes de tarjeta, `rounded-3xl` paneles, `rounded-[2rem]` imágenes grandes, `rounded-full` botones y chips.
+- Alineación a la izquierda en todo el sitio.
 
 ## Lineamientos para nuevos desarrollos
-1. Colores solo vía tokens; añadir tokens nuevos en `colors.css`.
-2. Nuevas secciones del home: reutilizar el contenedor tarjeta + `SectionHeader`.
-3. Mantener el estilo de precios/badges existente (ver `business-rules.md`).
-4. Componentes cliente pequeños y aislados; datos siempre por props desde la página.
-5. Textos en español (es-MX), `aria-label` en botones de icono.
+1. Colores solo con tokens; titulares con `.titular`, cifras con `.cifra`.
+2. Nada de etiquetas en mayúsculas sobre los títulos, ni flechas "→" en enlaces, ni sombras genéricas en cada tarjeta.
+3. Animaciones solo en respuesta a una acción o en la portada; respetar `prefers-reduced-motion` (regla global en `globals.css`).
+4. Foco visible: lo da la regla global `:focus-visible` (anillo `accent`); no quitar `outline`.
+5. Botones de icono con `aria-label`; imágenes decorativas con `alt=""`.
+6. Fechas con `formatearFecha` de `src/lib/fecha.ts`; precios con `src/lib/precio.ts`.

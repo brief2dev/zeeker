@@ -1,5 +1,5 @@
-import SectionHeader from "../../components/ui/SectionHeader";
-import ComercioCard from "../../components/home/ComercioCard";
+import SectionHeader from "../ui/SectionHeader";
+import ComercioCard from "./ComercioCard";
 import type { Comercio } from "../../data/mock-data";
 
 type ComerciosDestacadosProps = {
@@ -7,21 +7,20 @@ type ComerciosDestacadosProps = {
 };
 
 export default function ComerciosDestacados({ comercios }: ComerciosDestacadosProps) {
+  if (comercios.length === 0) return null;
+
   return (
-    <section className="mx-auto max-w-7.5xl px-12 py-10">
-      <div className="rounded-xl bg-surface border border-border shadow-[0_20px_60px_rgba(0,0,0,0.25)] p-8">
+    <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
       <SectionHeader
         id="destacados"
-        eyebrow="Comunidad local"
         title="Comercios destacados"
-        description="Negocios recomendados por la comunidad en Ticul"
+        description="Los lugares que la gente de Ticul más recomienda."
       />
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {comercios.map((comercio) => (
           <ComercioCard key={comercio.slug} comercio={comercio} />
         ))}
-      </div>
       </div>
     </section>
   );

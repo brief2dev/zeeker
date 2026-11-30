@@ -8,12 +8,48 @@
 body {
   background-color: var(--color-background);
   color: var(--color-text);
+  font-family: var(--font-sans);
 }
 
-/* Oculta la barra de scroll en los carruseles horizontales (categorías, ofertas) */
+/* Foco visible y consistente para navegación con teclado */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Titulares: Bricolage condensada con tamaño óptico de display */
+.titular {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 78%;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Cifras de precio: mismas proporciones, números tabulares */
+.cifra {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Oculta la barra de scroll en los carruseles horizontales */
 .scrollbar-hidden::-webkit-scrollbar {
   display: none;
 }
 .scrollbar-hidden {
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
